@@ -14,7 +14,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.v2ray.ang"
+        applicationId = "com.zoxaweb.vpn" 
         minSdk = 24
         targetSdk = 37
         versionCode = 763
