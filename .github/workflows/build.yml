@@ -90,9 +90,8 @@ jobs:
        
         
 
-    
      - name: Build APK
-       run: |
+      run: |
  
         cd ${{ github.workspace }}/V2rayNG
         echo "sdk.dir=${ANDROID_HOME}" > local.properties
