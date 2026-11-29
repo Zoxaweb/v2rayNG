@@ -27,8 +27,8 @@ jobs:
         run: |
           echo "y" | $ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager --channel=0 --install "ndk;30.0.16248370"
           echo "NDK_HOME=$ANDROID_HOME/ndk/30.0.16248370" >> $GITHUB_ENV
-          sed -i '101,$d' V2rayNG/app/build.gradle.kts
-          echo 'ndkVersion = "30.0.16248370"' >> V2rayNG/app/build.gradle.kts
+          
+          
 
       - name: Build libhevrun
         run: |
@@ -64,10 +64,10 @@ jobs:
           cd ${{ github.workspace }}/V2rayNG
           echo "sdk.dir=${ANDROID_HOME}" > local.properties
           chmod 755 gradlew
-          ./gradlew assembleRelease
+          ./gradlew assembleDebug
 
       - name: Upload arm64-v8a APK
         uses: actions/upload-artifact@v4
         with:
           name: arm64-v8a
-          path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/release/*arm64-v8a*.apk
+          path: ${{ github.workspace }}/V2rayNG/app/build/outputs/apk/*/debug/*arm64-v8a*.apk
